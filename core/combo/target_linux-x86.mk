@@ -126,4 +126,4 @@ $(TARGET_CXX) \
 endef
 
 $(combo_target)GLOBAL_CFLAGS += -m32
-$(combo_target)GLOBAL_LDFLAGS += -m32
+$(combo_target)GLOBAL_LDFLAGS += -m32 $(if $(TARGET_STRIP),-s)
