@@ -3,11 +3,14 @@
 
 PRODUCT_PACKAGES := \
     DeskClock \
+    Film \
+    Fountain \
     Gallery3D \
     GlobalSearch \
     GlobalTime \
     IM \
     ImProvider \
+    ImageProcessing \
     JETBoy \
     LiveWallpapers \
     LiveWallpapersPicker \
@@ -20,6 +23,8 @@ PRODUCT_PACKAGES := \
     Snake \
     SoundRecorder \
     VisualizationWallpapers \
+    libRS \
+    librs_jni
 
 THIRD_PARTY_APPS = \
     ConnectBot \
