@@ -1,0 +1,4 @@
+for k in testkey release platform shared media; do
+	`gettop`/development/tools/make_key $k \
+		'/C=TW/ST=Taiwan/L=Taipei/O=Android-x86/OU=Android-x86/CN=Android-x86/emailAddress=contact@android-x86.org'
+done
