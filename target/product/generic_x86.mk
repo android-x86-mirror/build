@@ -22,6 +22,7 @@ PRODUCT_PACKAGES := \
     chat \
     faketsd \
     librs_jni \
+    v86d \
 
 THIRD_PARTY_APPS = \
     ConnectBot \
