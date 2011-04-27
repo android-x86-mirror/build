@@ -20,12 +20,13 @@ loglevel 3
     export BOOTCLASSPATH /system/framework/core.jar:/system/framework/bouncycastle.jar:/system/framework/ext.jar:/system/framework/framework.jar:/system/framework/android.policy.jar:/system/framework/services.jar:/system/framework/core-junit.jar
 
 # Backward compatibility
-    symlink /system/etc /etc
-    symlink /sys/kernel/debug /d
+    symlink system/etc /etc
+    symlink system/lib /lib
+    symlink sys/kernel/debug /d
 
 # Right now vendor lives on the same filesystem as system,
 # but someday that may change.
-    symlink /system/vendor /vendor
+    symlink system/vendor /vendor
 
 # create mountpoints
     mkdir /mnt 0775 root system
@@ -37,7 +38,7 @@ loglevel 3
     mkdir /acct/uid
 
 # Backwards Compat - XXX: Going away in G*
-    symlink /mnt/sdcard /sdcard
+    symlink mnt/sdcard /sdcard
 
     mkdir /system
     mkdir /data 0771 system system
@@ -91,10 +92,6 @@ loglevel 3
 
 on fs
 # mount mtd partitions
-    mount ext4 /dev/block/sda6 /system rw
-    mkdir /system/vendor
-    mount ext4 /dev/block/sda8 /data nosuid nodev
-    mount ext4 /dev/block/sda7 /cache nosuid nodev
 
 on post-fs
     # once everything is setup, no need to modify /
@@ -151,6 +148,9 @@ on post-fs
     mkdir /data/misc/vpn/profiles 0770 system system
     # give system access to wpa_supplicant.conf for backup and restore
     mkdir /data/misc/wifi 0770 wifi wifi
+    mkdir /data/misc/wifi/sockets 0770 wifi wifi
+    mkdir /data/system 0771 system system
+    mkdir /data/system/wpa_supplicant 0770 wifi wifi
     chmod 0770 /data/misc/wifi
     chmod 0660 /data/misc/wifi/wpa_supplicant.conf
     mkdir /data/local 0771 shell shell
@@ -159,6 +159,7 @@ on post-fs
     mkdir /data/app-private 0771 system system
     mkdir /data/app 0771 system system
     mkdir /data/property 0700 root root
+    mkdir /data/misc/dhcp 0770 dhcp dhcp
 
     # create dalvik-cache and double-check the perms
     mkdir /data/dalvik-cache 0771 system system
@@ -277,6 +278,29 @@ on boot
     setprop net.tcp.buffersize.edge    4093,26280,35040,4096,16384,35040
     setprop net.tcp.buffersize.gprs    4092,8760,11680,4096,8760,11680
 
+    setprop ro.radio.use-ppp yes
+    setprop ro.radio.noril no
+    setprop status.battery.state Slow
+    setprop status.battery.level 5
+    setprop status.battery.level_raw  50
+    setprop status.battery.level_scale 9
+    setprop alsa.mixer.playback.master Master
+    setprop alsa.mixer.capture.master Capture
+    setprop alsa.mixer.playback.earpiece Master
+    setprop alsa.mixer.capture.earpiece Capture
+    setprop alsa.mixer.playback.headset Master
+    setprop alsa.mixer.playback.speaker Master
+
+    # merge from system.prop
+    setprop ro.config.sync yes
+    setprop app.setupwizard.disable 1
+    setprop keyguard.no_require_sim 1
+    setprop ro.alarm.volume.adjustable true
+    setprop ro.simulated.phone false
+    setprop dalvik.vm.heapsize 32M
+    setprop rild.libpath /system/lib/libreference-ril.so
+    setprop rild.libargs "-d /dev/ttyUSB1"
+
     class_start default
 
 ## Daemon processes to be run by init.
@@ -287,16 +311,11 @@ service ueventd /sbin/ueventd
 service console /system/bin/sh
     console
     disabled
-    user shell
+#   user shell
     group log
 
 on property:ro.secure=0
     start console
-
-# Enable networking so that adb can connect
-service netcfg /system/bin/netcfg eth0 dhcp
-    setprop property:ro.kernel.qemu 1
-    oneshot
 
 # adbd is controlled by the persist.service.adb.enable system property
 service adbd /sbin/adbd
@@ -341,12 +360,8 @@ service zygote /system/bin/app_process -Xzygote /system/bin --zygote --start-sys
     onrestart restart media
     onrestart restart netd
 
-service drm /system/bin/drmserver
-    user drm
-    group system root inet
-
-service drmio /system/bin/drmioserver
-    user drmio
+service alsainit /system/bin/alsa_ctl init
+    oneshot
 
 service media /system/bin/mediaserver
     user media
@@ -356,6 +371,11 @@ service media /system/bin/mediaserver
 service bootanim /system/bin/bootanimation
     user graphics
     group graphics
+    disabled
+    oneshot
+
+service wpa_supplicant /system/bin/wpa_supplicant -dd -Dawext -c/data/misc/wifi/wpa_supplicant.conf
+    group system wifi inet
     disabled
     oneshot
 
@@ -399,9 +419,6 @@ service pbap /system/bin/sdptool add --channel=19 PBAP
 service installd /system/bin/installd
     socket installd stream 600 system system
 
-service flash_recovery /system/etc/install-recovery.sh
-    oneshot
-
 service racoon /system/bin/racoon
     socket racoon stream 600 system system
     # racoon will setuid to vpn after getting necessary resources.
@@ -421,7 +438,39 @@ service keystore /system/bin/keystore /data/misc/keystore
     group keystore
     socket keystore stream 666
 
+service faketsd /system/bin/faketsd
+    user bluetooth
+    group bluetooth
+    disabled
+    oneshot
+
 service dumpstate /system/bin/dumpstate -s
     socket dumpstate stream 0660 shell log
     disabled
     oneshot
+
+service dhcpcd /system/bin/dhcpcd -o domain_name_servers -ABKL
+    disabled
+    oneshot
+
+service ppp /system/bin/pppd call gprs
+    user root
+    group system radio
+    disabled
+    oneshot
+
+service logcat /system/bin/logcat -v time -f /data/log.txt
+    disabled
+    oneshot
+
+on property:gsm.sim.state=READY
+    start ppp
+
+on property:gsm.sim.state=UNKNOWN
+    stop ppp
+
+on property:debug.logcat=1
+    start logcat
+
+on property:debug.logcat=0
+    stop logcat

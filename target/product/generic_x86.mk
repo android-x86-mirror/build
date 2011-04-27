@@ -1,24 +1,38 @@
 # This is a generic product that isn't specialized for a specific device.
-# It includes the base Android platform. If you need Google-specific features,
-# you should derive from generic_with_google.mk
+# It includes the base Android-x86 platform.
 
 PRODUCT_PACKAGES := \
-    DeskClock \
-    AlarmProvider \
-    Calendar \
-    Camera \
-    DrmProvider \
-    LatinIME \
-    Mms \
-    Music \
-    Settings \
-    Sync \
-    Updater \
-    CalendarProvider \
-    SubscribedFeedsProvider \
-    SyncProvider
+    GlobalTime \
+    JETBoy \
+    LiveWallpapers \
+    LiveWallpapersPicker \
+    LunarLander \
+    MagicSmokeWallpapers \
+    NotePad \
+    PinyinIME \
+    Provision \
+    RSSReader \
+    Snake \
+    SoundRecorder \
+    VisualizationWallpapers \
+    VoiceDialer \
+    acoustics.default \
+    alsa_ctl \
+    alsa.default \
+    chat \
+    faketsd \
+    v86d \
 
-$(call inherit-product, $(SRC_TARGET_DIR)/product/core.mk)
+THIRD_PARTY_APPS = \
+    ConnectBot \
+    FileManager \
+    LIME \
+
+# Generic x86 device configurations
+$(call inherit-product,$(SRC_TARGET_DIR)/board/generic_x86/device.mk)
+
+# Get everything else from the parent package
+$(call inherit-product,$(SRC_TARGET_DIR)/product/generic.mk)
 
 # Overrides
 PRODUCT_BRAND := generic_x86
@@ -26,9 +40,5 @@ PRODUCT_DEVICE := generic_x86
 PRODUCT_NAME := generic_x86
 PRODUCT_POLICY := android.policy_phone
 
-# If running on an emulator or some other device that has a LAN connection
-# that isn't a wifi connection. This will instruct init.rc to enable the
-# network connection so that you can use it with ADB
-ifdef NET_ETH0_STARTONBOOT
-  PRODUCT_PROPERTY_OVERRIDES += net.eth0.startonboot=1
-endif
+GENERIC_X86_CONFIG_MK := $(SRC_TARGET_DIR)/board/generic_x86/BoardConfig.mk
+GENERIC_X86_ANDROID_MK := $(SRC_TARGET_DIR)/board/generic_x86/AndroidBoard.mk
