@@ -20,7 +20,6 @@ TARGET_USERIMAGES_SPARSE_EXT_DISABLED := true
 # the following variables could be overridden
 TARGET_NO_BOOTLOADER ?= true
 TARGET_NO_RECOVERY ?= true
-TARGET_HARDWARE_3D ?= false
 TARGET_PROVIDES_INIT_RC ?= true
 TARGET_HAS_THIRD_PARTY_APPS ?= false
 
@@ -38,5 +37,21 @@ BOARD_USES_TSLIB ?= true
 # This enables the wpa wireless driver
 BOARD_WPA_SUPPLICANT_DRIVER ?= AWEXT
 WPA_SUPPLICANT_VERSION ?= VER_0_6_X
+
+TARGET_HARDWARE_3D :=		\
+	$(BOARD_USES_I915C)	\
+	$(BOARD_USES_I915G)	\
+	$(BOARD_USES_I965C)	\
+	$(BOARD_USES_I965G)	\
+	$(BOARD_USES_NOUVEAUG)	\
+	$(BOARD_USES_R600G)	\
+	$(BOARD_USES_VMWGFX)	\
+
+ifneq ($(filter true,$(TARGET_HARDWARE_3D)),)
+BOARD_USES_DRM := true
+ifeq ($(strip $(BOARD_EGL_CFG)),)
+BOARD_EGL_CFG := $(SRC_TARGET_DIR)/board/generic_x86/egl.cfg
+endif
+endif
 
 BOARD_KERNEL_CMDLINE := root=/dev/ram0 androidboot_hardware=$(TARGET_PRODUCT) acpi_sleep=s3_bios,s3_mode $(if $(BOARD_USES_DRM),,video=-16)
