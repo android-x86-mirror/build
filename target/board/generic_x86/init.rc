@@ -449,10 +449,6 @@ service dumpstate /system/bin/dumpstate -s
     disabled
     oneshot
 
-service dhcpcd /system/bin/dhcpcd -o domain_name_servers -ABKL
-    disabled
-    oneshot
-
 service ppp /system/bin/pppd call gprs
     user root
     group system radio
@@ -474,3 +470,5 @@ on property:debug.logcat=1
 
 on property:debug.logcat=0
     stop logcat
+
+#REMOVE FROM HERE
