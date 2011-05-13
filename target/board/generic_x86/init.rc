@@ -510,11 +510,6 @@ service faketsd /system/bin/faketsd
     disabled
     oneshot
 
-service dhcpcd /system/bin/dhcpcd -o domain_name_servers -ABKL
-    class main
-    disabled
-    oneshot
-
 service ppp /system/bin/pppd call gprs
     class main
     user root
@@ -537,3 +532,5 @@ on property:debug.logcat=1
 
 on property:debug.logcat=0
     stop logcat
+
+#REMOVE FROM HERE
