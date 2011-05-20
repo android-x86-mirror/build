@@ -324,7 +324,7 @@ on boot
     setprop rild.libargs "-d /dev/ttyUSB1"
 
 # Set this property so surfaceflinger is not started by system_init
-    setprop system_init.startsurfaceflinger 0
+#   setprop system_init.startsurfaceflinger 0
 
     class_start core
     class_start main
@@ -411,11 +411,11 @@ service ril-daemon /system/bin/rild
     user root
     group radio cache inet misc audio sdcard_rw
 
-service surfaceflinger /system/bin/surfaceflinger
-    class main
-    user system
-    group graphics
-    onrestart restart zygote
+#service surfaceflinger /system/bin/surfaceflinger
+#   class main
+#   user system
+#   group graphics
+#   onrestart restart zygote
 
 service zygote /system/bin/app_process -Xzygote /system/bin --zygote --start-system-server
     class main
