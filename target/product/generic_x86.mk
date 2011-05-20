@@ -2,7 +2,9 @@
 # It includes the base Android-x86 platform.
 
 PRODUCT_PACKAGES := \
+    BasicSmsReceiver \
     GlobalTime \
+    HoloSpiralWallpaper \
     JETBoy \
     LiveWallpapers \
     LiveWallpapersPicker \
@@ -14,13 +16,19 @@ PRODUCT_PACKAGES := \
     RSSReader \
     Snake \
     SoundRecorder \
+    Stk \
+    VideoEditor \
     VisualizationWallpapers \
     VoiceDialer \
     acoustics.default \
     alsa_ctl \
     alsa.default \
     chat \
+    drmserver \
     faketsd \
+    icu.dat \
+    libdrmframework_jni \
+    make_ext4fs \
     v86d \
 
 THIRD_PARTY_APPS = \
