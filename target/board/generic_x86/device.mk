@@ -70,3 +70,6 @@ $(call inherit-product-if-exists,$(SRC_TARGET_DIR)/board/generic_x86/alsa.mk)
 
 # Get the TTS language packs
 $(call inherit-product-if-exists,external/svox/pico/lang/all_pico_languages.mk)
+
+# Get GMS
+$(call inherit-product-if-exists,vendor/google/products/gms.mk)
