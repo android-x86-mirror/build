@@ -335,7 +335,7 @@ service zygote /system/bin/app_process -Xzygote /system/bin --zygote --start-sys
     onrestart write /sys/power/state on
     onrestart restart media
 
-service alsainit /system/bin/alsa_ctl restore
+service alsainit /system/bin/alsa_ctl init
     oneshot
 
 service media /system/bin/mediaserver
