@@ -9,7 +9,6 @@ PRODUCT_PACKAGES := \
     LunarLander \
     MagicSmokeWallpapers \
     NotePad \
-    PinyinIME \
     Provision \
     RSSReader \
     Snake \
@@ -22,6 +21,8 @@ PRODUCT_PACKAGES := \
     chat \
     faketsd \
     librs_jni \
+    make_ext4fs \
+    powerbtnd \
     v86d \
 
 THIRD_PARTY_APPS = \

@@ -438,6 +438,9 @@ service keystore /system/bin/keystore /data/misc/keystore
     group keystore
     socket keystore stream 666
 
+service powerbtnd /system/bin/powerbtnd
+    user root
+
 service faketsd /system/bin/faketsd
     user bluetooth
     group bluetooth
