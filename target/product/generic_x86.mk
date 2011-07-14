@@ -25,6 +25,13 @@ PRODUCT_PACKAGES := \
     powerbtnd \
     v86d \
 
+PRODUCT_PACKAGES += \
+    badblocks \
+    e2fsck \
+    mke2fs \
+    resize2fs \
+    tune2fs \
+
 THIRD_PARTY_APPS = \
     ConnectBot \
     FileManager \
