@@ -500,6 +500,9 @@ service dumpstate /system/bin/dumpstate -s
     disabled
     oneshot
 
+service powerbtnd /system/bin/powerbtnd
+    class main
+
 service faketsd /system/bin/faketsd
     class main
     user bluetooth

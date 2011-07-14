@@ -29,6 +29,7 @@ PRODUCT_PACKAGES := \
     icu.dat \
     libdrmframework_jni \
     make_ext4fs \
+    powerbtnd \
     v86d \
 
 THIRD_PARTY_APPS = \
