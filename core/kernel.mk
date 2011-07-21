@@ -62,7 +62,8 @@ else
 $(INSTALLED_KERNEL_TARGET): $(TARGET_PREBUILT_KERNEL) | $(ACP)
 	$(copy-file-to-new-target)
 ifdef TARGET_PREBUILT_MODULES
-	$(hide) $(ACP) -r $(TARGET_PREBUILT_MODULES) $(TARGET_OUT)/lib/modules
+	mkdir -p $(TARGET_OUT)/lib
+	$(hide) cp -r $(TARGET_PREBUILT_MODULES) $(TARGET_OUT)/lib
 endif
 
 endif # TARGET_PREBUILT_KERNEL
