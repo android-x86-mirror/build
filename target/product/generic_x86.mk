@@ -45,6 +45,9 @@ $(call inherit-product,$(SRC_TARGET_DIR)/product/generic.mk)
 # Pick up some sounds
 $(call inherit-product,frameworks/base/data/sounds/OriginalAudio.mk)
 
+# Get the hardware acceleration libraries
+$(call inherit-product-if-exists,device/common/gpu/gpu_mesa.mk)
+
 # Get the touchscreen calibration tool
 $(call inherit-product-if-exists,external/tslib/tslib.mk)
 

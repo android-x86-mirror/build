@@ -19,7 +19,6 @@ TARGET_USERIMAGES_SPARSE_EXT_DISABLED := true
 # the following variables could be overridden
 TARGET_NO_BOOTLOADER ?= true
 TARGET_NO_RECOVERY ?= true
-TARGET_HARDWARE_3D ?= false
 TARGET_PROVIDES_INIT_RC ?= true
 TARGET_HAS_THIRD_PARTY_APPS ?= false
 
@@ -38,4 +37,9 @@ BOARD_USES_TSLIB ?= true
 BOARD_WPA_SUPPLICANT_DRIVER ?= AWEXT
 WPA_SUPPLICANT_VERSION ?= VER_0_6_X
 
-BOARD_KERNEL_CMDLINE := root=/dev/ram0 androidboot_hardware=$(TARGET_PRODUCT) acpi_sleep=s3_bios,s3_mode $(if $(BOARD_USES_DRM),,video=-16)
+ifneq ($(strip $(BOARD_GPU_DRIVERS)),)
+TARGET_HARDWARE_3D := true
+BOARD_EGL_CFG ?= device/common/gpu/egl_mesa.cfg
+endif
+
+BOARD_KERNEL_CMDLINE := root=/dev/ram0 androidboot_hardware=$(TARGET_PRODUCT) acpi_sleep=s3_bios,s3_mode $(if $(BOARD_GPU_DRIVERS),,video=-16)
