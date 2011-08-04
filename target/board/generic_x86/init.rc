@@ -444,8 +444,6 @@ service powerbtnd /system/bin/powerbtnd
 service faketsd /system/bin/faketsd
     user bluetooth
     group bluetooth
-    disabled
-    oneshot
 
 service dumpstate /system/bin/dumpstate -s
     socket dumpstate stream 0660 shell log
