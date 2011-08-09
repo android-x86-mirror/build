@@ -19,6 +19,7 @@ PRODUCT_PACKAGES := \
     alsa_ctl \
     alsa.default \
     chat \
+    com.android.future.usb.accessory \
     faketsd \
     librs_jni \
     make_ext4fs \
@@ -38,7 +39,9 @@ THIRD_PARTY_APPS = \
     LIME \
 
 # Get the long list of APNs
-PRODUCT_COPY_FILES := device/sample/etc/apns-full-conf.xml:system/etc/apns-conf.xml
+PRODUCT_COPY_FILES := \
+    device/sample/etc/apns-full-conf.xml:system/etc/apns-conf.xml \
+    frameworks/base/data/etc/android.hardware.usb.accessory.xml:system/etc/permissions/android.hardware.usb.accessory.xml \
 
 $(call inherit-product,$(SRC_TARGET_DIR)/product/generic.mk)
 
