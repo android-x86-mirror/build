@@ -58,7 +58,7 @@ endif
 # based on broadcomsetup.sh of Kyle Evans
 WL_ENABLED := $(shell grep ^CONFIG_WL=[my] $(KERNEL_CONFIG_FILE))
 WL_PATH := drivers/net/wireless/wl
-WL_SRC := kernel/$(WL_PATH)/hybrid-portsrc_x86_32-v5_100_82_38.tar.gz
+WL_SRC := kernel/$(WL_PATH)/hybrid-portsrc_x86_32-v5_100_82_112.tar.gz
 $(WL_SRC):
 	@echo Downloading $(@F)...
 	$(hide) curl http://www.broadcom.com/docs/linux_sta/$(@F) > $@ && tar zxf $@ -C $(@D) --overwrite && (cd kernel; git checkout $(WL_PATH)) && \
