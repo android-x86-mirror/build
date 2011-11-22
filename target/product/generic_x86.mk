@@ -39,9 +39,11 @@ PRODUCT_PACKAGES += \
     tune2fs \
 
 THIRD_PARTY_APPS = \
+    AndroidTerm \
     ConnectBot \
     FileManager \
     LIME \
+    ZeroXBenchmark \
 
 # Generic x86 device configurations
 $(call inherit-product,$(SRC_TARGET_DIR)/board/generic_x86/device.mk)
@@ -54,6 +56,7 @@ PRODUCT_BRAND := generic_x86
 PRODUCT_DEVICE := generic_x86
 PRODUCT_NAME := generic_x86
 PRODUCT_POLICY := android.policy_phone
+PRODUCT_LOCALES += mdpi
 
 GENERIC_X86_CONFIG_MK := $(SRC_TARGET_DIR)/board/generic_x86/BoardConfig.mk
 GENERIC_X86_ANDROID_MK := $(SRC_TARGET_DIR)/board/generic_x86/AndroidBoard.mk
