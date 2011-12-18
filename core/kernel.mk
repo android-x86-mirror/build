@@ -55,11 +55,15 @@ $(INSTALLED_KERNEL_TARGET): $(KERNEL_DOTCONFIG_FILE)
 WL_ENABLED := $(shell grep ^CONFIG_WL=[my] $(KERNEL_CONFIG_FILE))
 WL_PATH := drivers/net/wireless/wl
 WL_SRC := kernel/$(WL_PATH)/hybrid-portsrc_x86_32-v5_100_82_112.tar.gz
+WL_MK := kernel/$(WL_PATH)/Makefile
 $(WL_SRC):
 	@echo Downloading $(@F)...
-	$(hide) curl http://www.broadcom.com/docs/linux_sta/$(@F) > $@ && tar zxf $@ -C $(@D) --overwrite && \
-	(cd kernel/$(WL_PATH); patch Makefile < Makefile.patch; patch src/wl/sys/wl_iw.h < wl_iw.h.patch)
-$(INSTALLED_KERNEL_TARGET): $(if $(WL_ENABLED),$(WL_SRC))
+	$(hide) curl http://www.broadcom.com/docs/linux_sta/$(@F) > $@
+
+$(WL_MK): $(WL_SRC)
+	cd $(@D); tar zxf $(<F); patch Makefile < Makefile.patch; patch src/wl/sys/wl_iw.h < wl_iw.h.patch
+
+$(INSTALLED_KERNEL_TARGET): $(if $(WL_ENABLED),$(WL_MK))
 
 installclean: FILES += $(KBUILD_OUTPUT) $(INSTALLED_KERNEL_TARGET)
 
