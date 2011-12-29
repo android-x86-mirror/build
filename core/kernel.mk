@@ -10,6 +10,8 @@
 
 ifeq ($(TARGET_PREBUILT_KERNEL),)
 
+KERNEL_DIR ?= kernel
+
 ifeq ($(TARGET_ARCH),x86)
 KERNEL_TARGET := bzImage
 TARGET_KERNEL_CONFIG ?= android-x86_defconfig
@@ -20,7 +22,7 @@ TARGET_KERNEL_CONFIG ?= goldfish_defconfig
 endif
 
 KBUILD_OUTPUT := $(CURDIR)/$(TARGET_OUT_INTERMEDIATES)/kernel
-mk_kernel := + $(hide) $(MAKE) -C kernel O=$(KBUILD_OUTPUT) ARCH=$(TARGET_ARCH) $(if $(SHOW_COMMANDS),V=1)
+mk_kernel := + $(hide) $(MAKE) -C $(KERNEL_DIR) O=$(KBUILD_OUTPUT) ARCH=$(TARGET_ARCH) $(if $(SHOW_COMMANDS),V=1)
 ifneq ($(TARGET_ARCH),$(HOST_ARCH))
 mk_kernel += CROSS_COMPILE=$(CURDIR)/$(TARGET_TOOLS_PREFIX)
 endif
@@ -28,7 +30,7 @@ endif
 ifneq ($(wildcard $(TARGET_KERNEL_CONFIG)),)
 KERNEL_CONFIG_FILE := $(TARGET_KERNEL_CONFIG)
 else
-KERNEL_CONFIG_FILE := kernel/arch/$(TARGET_ARCH)/configs/$(TARGET_KERNEL_CONFIG)
+KERNEL_CONFIG_FILE := $(KERNEL_DIR)/arch/$(TARGET_ARCH)/configs/$(TARGET_KERNEL_CONFIG)
 endif
 MOD_ENABLED := $(shell grep ^CONFIG_MODULES=y $(KERNEL_CONFIG_FILE))
 FIRMWARE_ENABLED := $(shell grep ^CONFIG_FIRMWARE_IN_KERNEL=y $(KERNEL_CONFIG_FILE))
@@ -54,8 +56,8 @@ $(INSTALLED_KERNEL_TARGET): $(KERNEL_DOTCONFIG_FILE)
 # based on broadcomsetup.sh of Kyle Evans
 WL_ENABLED := $(shell grep ^CONFIG_WL=[my] $(KERNEL_CONFIG_FILE))
 WL_PATH := drivers/net/wireless/wl
-WL_SRC := kernel/$(WL_PATH)/hybrid-portsrc_x86_32-v5_100_82_112.tar.gz
-WL_MK := kernel/$(WL_PATH)/Makefile
+WL_SRC := $(KERNEL_DIR)/$(WL_PATH)/hybrid-portsrc_x86_32-v5_100_82_112.tar.gz
+WL_MK := $(KERNEL_DIR)/$(WL_PATH)/Makefile
 $(WL_SRC):
 	@echo Downloading $(@F)...
 	$(hide) curl http://www.broadcom.com/docs/linux_sta/$(@F) > $@
